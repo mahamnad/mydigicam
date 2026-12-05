@@ -1,0 +1,111 @@
+/* customWebcam.css — photobooth layout, camera frame, thumbnails.
+   Glass panel + buttons come from theme.css. */
+
+.Display {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+/* Camera on the left, gallery on the right */
+.Booth-Layout {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 32px;
+  padding: 32px 36px;
+}
+
+/* Header, camera and controls */
+.Container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.Container h1 {
+  margin: 0 0 16px;
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--ink);
+}
+
+/* Glass bezel around the live feed */
+.Camera-Feed {
+  width: min(600px, 80vw);
+  height: auto;
+  aspect-ratio: 4 / 3;
+  background: #1d1a1d;
+  border-radius: 28px;
+  border: 8px solid rgba(255, 255, 255, .75);
+  box-shadow:
+    0 0 0 1px rgba(207, 201, 205, .9),
+    0 12px 30px rgba(90, 70, 85, .2);
+  overflow: hidden;
+  isolation: isolate;          /* keeps the rounded clip when the video is mirrored */
+  transform: translateZ(0);
+}
+
+.Camera-Feed img,
+.Camera-Feed video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.controls {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.checkbox input { cursor: pointer; }
+
+/* Thumbnail strip */
+.Mini-Gallery {
+  max-height: 500px;
+  display: flex;
+  align-items: center;
+}
+
+.Strip-preview {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+
+.Strip-preview img {
+  width: 130px;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 3px solid rgba(255, 255, 255, .85);
+  box-shadow: 0 4px 12px rgba(90, 70, 85, .18);
+  transition: transform .3s ease;
+}
+
+.Strip-preview img:last-child { animation: slideIn .3s ease-out; }
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@media (max-width: 900px) {
+  .Booth-Layout { flex-direction: column; align-items: center; }
+  .Mini-Gallery { flex-direction: row; height: auto; }
+  .Strip-preview { flex-direction: row; }
+}

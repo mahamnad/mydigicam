@@ -1,0 +1,140 @@
+/* Preview.css — LAYOUT only. Glass surfaces, title pill, buttons
+   and swatch colours all come from theme.css. */
+
+.preview-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  box-sizing: border-box;      /* stops min-height + padding forcing a scrollbar */
+  min-height: 100vh;
+  width: 100%;
+  padding: 24px 20px;
+  gap: 20px;
+  background: transparent;
+}
+
+/* Title pill (visuals in theme.css) */
+.preview-container > h1 {
+  box-sizing: border-box;
+  width: min(720px, 100%);
+  margin: 0;
+  padding: 12px 28px;
+  text-align: center;
+  line-height: 1.15;
+}
+
+/* Strip on the left, controls on the right */
+.preview-layout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+}
+
+.Final-Image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  padding: 24px;
+  transition: transform .2s ease;
+}
+.Final-Image:hover { transform: scale(1.02); }
+
+/* width/height auto + max-height keeps the exact aspect ratio
+   while fitting the strip to the screen */
+.Final-Image img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: max(320px, calc(100vh - 190px));
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(90, 70, 85, .15);
+}
+
+.preview-side {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+  width: 300px;
+}
+
+/* colour picker */
+.colour-picker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 24px 28px;
+}
+.colour-picker label {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.colour-swatches {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.colour-swatch {
+  width: 34px;
+  height: 34px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform .15s ease, border-color .15s ease;
+}
+.colour-swatch:hover { transform: scale(1.15); }
+
+.colour-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  font-size: .75rem;
+  font-weight: 700;
+}
+.colour-divider::before,
+.colour-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+}
+
+.colour-custom-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.colour-custom-row input[type="color"] {
+  width: 50px;
+  height: 34px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  background: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .1);
+  transition: transform .2s ease;
+}
+.colour-custom-row input[type="color"]:hover { transform: scale(1.05); }
+
+.colour-hex-out {
+  min-width: 60px;
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+@media (max-width: 800px) {
+  .preview-container { gap: 15px; padding: 16px; }
+  .preview-layout { flex-direction: column; gap: 20px; }
+  .Final-Image { padding: 18px; }
+  .Final-Image img { max-height: 55vh; }
+  .preview-side { width: 100%; max-width: 340px; }
+}

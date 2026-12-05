@@ -1,0 +1,218 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+
+:root {
+  --ink: #4a4449;
+  --ink-soft: #7d737b;
+
+  --pink: #f4c6dc;
+  --grey: #e9e6e8;
+  --grey-deep: #cfc9cd;
+
+  --teal: #7fd1c7;
+  --teal-deep: #2a7f78;
+
+  --glass-fill:
+    linear-gradient(115deg, rgba(255,255,255,.60) 0%, rgba(255,255,255,0) 38%),
+    linear-gradient(135deg, rgba(255,255,255,.62), rgba(255,255,255,.26)),
+    rgba(244, 198, 220, .20);
+
+  --glass-fill-hover:
+    linear-gradient(115deg, rgba(255,255,255,.65) 0%, rgba(255,255,255,0) 38%),
+    linear-gradient(135deg, rgba(255,255,255,.62), rgba(255,255,255,.26)),
+    rgba(127, 209, 199, .24);
+
+  --glass-shadow:
+    0 12px 32px rgba(90, 70, 85, .14),
+    inset 0 1px 0 rgba(255,255,255,.95),     /* top specular edge */
+    inset 0 -1px 0 rgba(255,255,255,.40),
+    inset 0 0 22px rgba(255,255,255,.35);    /* inner glow */
+}
+
+body {
+  font-family: 'Nunito', sans-serif;  /* headings stay Pixelify (index.css) */
+  color: var(--ink);
+  overflow-x: clip;
+}
+
+.Info-Container,
+.preview-container > h1,
+.Num-Pics,
+.option-card,
+.Booth-Layout,
+.Final-Image,
+.colour-picker {
+  background: var(--glass-fill);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, .8);
+  border-radius: 24px;
+  box-shadow: var(--glass-shadow);
+  color: var(--ink);
+}
+
+.Info-Container,
+.preview-container > h1,
+.Num-Pics {
+  border-radius: 999px;
+}
+.Booth-Layout { border-radius: 32px; }
+
+.option-card {
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.option-card:hover {
+  background: var(--glass-fill-hover);
+  transform: translateY(-2px);
+}
+
+.Info-Container h1,
+.preview-container > h1 {
+  font-size: clamp(1.6rem, 3.5vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .8);
+}
+.Info-Container h1::before,
+.Info-Container h1::after,
+.preview-container > h1::before,
+.preview-container > h1::after {
+  content: "✦";
+  font-family: 'Nunito', sans-serif;
+  font-size: .5em;
+  color: var(--teal);
+  vertical-align: middle;
+  margin: 0 .7em;
+}
+
+.session-options .option-card::before {
+  display: block;
+  margin-bottom: 14px;
+  font: 600 1rem 'Pixelify Sans', sans-serif;
+  letter-spacing: .04em;
+  color: var(--ink-soft);
+}
+.session-options .option-card:nth-child(1)::before { content: "✦ solo"; }
+.session-options .option-card:nth-child(2)::before { content: "✦ with friends"; }
+
+.option-card button,
+.Booth-Layout button,
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 28px;
+  border: 1px solid rgba(255, 255, 255, .9);
+  border-radius: 16px;
+  color: var(--ink);
+  font: 800 1rem 'Nunito', sans-serif;
+  text-decoration: none;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .7);
+  cursor: pointer;
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,.85) 0%,
+    rgba(255,255,255,.35) 50%,
+    rgba(244,170,205,.50) 100%
+  );
+  box-shadow:
+    0 6px 16px rgba(229, 143, 182, .28),
+    inset 0 1px 0 #fff,
+    inset 0 -2px 6px rgba(255,255,255,.4);
+  transition: transform .15s ease, box-shadow .15s ease, color .15s ease;
+}
+.option-card button:hover,
+.Booth-Layout button:hover,
+.btn-primary:hover {
+  color: var(--teal-deep);
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,.85) 0%,
+    rgba(255,255,255,.35) 50%,
+    rgba(127,209,199,.55) 100%
+  );
+  box-shadow:
+    0 8px 18px rgba(42, 127, 120, .22),
+    inset 0 1px 0 #fff,
+    inset 0 -2px 6px rgba(255,255,255,.4);
+  transform: translateY(-2px);
+}
+.option-card button:active,
+.Booth-Layout button:active,
+.btn-primary:active { transform: translateY(1px); }
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 24px;
+  border: 1px solid rgba(255, 255, 255, .9);
+  border-radius: 16px;
+  color: var(--ink-soft);
+  font: 800 .95rem 'Nunito', sans-serif;
+  text-decoration: none;
+  background: rgba(255, 255, 255, .5);
+  box-shadow: 0 4px 12px rgba(90, 70, 85, .12), inset 0 1px 0 #fff;
+  transition: transform .15s ease, background .15s ease, color .15s ease;
+}
+.btn-ghost:hover {
+  background: rgba(127, 209, 199, .38);
+  color: var(--teal-deep);
+  transform: translateY(-2px);
+}
+
+.preview-container .btn-primary,
+.preview-container .btn-ghost {
+  background: linear-gradient(180deg, #fff 0%, #fff 50%, var(--pink) 100%);
+}
+.preview-container .btn-primary:hover,
+.preview-container .btn-ghost:hover {
+  background: linear-gradient(180deg, #fff 0%, #fff 45%, var(--teal) 100%);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.form-container input,
+.Num-Pics input[type="number"] {
+  padding: 11px 16px;
+  border: 1px solid rgba(255, 255, 255, .9);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .6);
+  box-shadow: inset 0 2px 5px rgba(90, 70, 85, .12);
+  color: var(--ink);
+  font: 600 .95rem 'Nunito', sans-serif;
+  outline: none;
+}
+.form-container input::placeholder { color: var(--ink-soft); }
+.form-container input:focus,
+.Num-Pics input[type="number"]:focus {
+  background: rgba(255, 255, 255, .9);
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(127, 209, 199, .45);
+}
+.Num-Pics input[type="number"] { padding: 6px 10px; border-radius: 12px; }
+
+/* ---------- Checkbox + swatches ---------- */
+.checkbox { font: 700 1rem 'Nunito', sans-serif; color: var(--ink); }
+.checkbox input { accent-color: var(--teal-deep); width: 18px; height: 18px; }
+
+.colour-picker label { color: var(--ink); }
+.colour-divider { color: var(--ink-soft); }
+.colour-divider::before,
+.colour-divider::after { background: rgba(125, 115, 123, .25); }
+.colour-hex-out { color: var(--ink-soft); }
+
+.colour-swatch {
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .15), inset 0 2px 3px rgba(255, 255, 255, .7);
+}
+/* !important beats the inline pink border set in Preview.js */
+.colour-swatch.active {
+  border-color: var(--teal) !important;
+  box-shadow: 0 0 0 3px rgba(127, 209, 199, .5);
+}
